@@ -19,6 +19,7 @@ test('https get with tls opts', async (t) => {
 
   server.listen(0, () => {
     const client = new Client(`https://localhost:${server.address().port}`, {
+      connectTimeout: 10000, // Add connection timeout to prevent hanging on loopback connection stalls
       tls: {
         rejectUnauthorized: false
       }
@@ -61,6 +62,7 @@ test('https get with tls opts ip', async (t) => {
 
   server.listen(0, () => {
     const client = new Client(`https://127.0.0.1:${server.address().port}`, {
+      connectTimeout: 10000, // Add connection timeout to prevent hanging on loopback connection stalls
       tls: {
         rejectUnauthorized: false
       }
